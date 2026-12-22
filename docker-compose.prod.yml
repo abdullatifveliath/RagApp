@@ -1,0 +1,14 @@
+# Production override for running on your own server: use the images CD pushed to GHCR
+# instead of building on the server.
+#   IMAGE_PREFIX=ghcr.io/<owner>/<repo> docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# (For the free Netlify + Render + Neon setup you don't need this file.)
+services:
+  backend:
+    image: ${IMAGE_PREFIX}-backend:latest
+    restart: unless-stopped
+  frontend:
+    image: ${IMAGE_PREFIX}-frontend:latest
+    restart: unless-stopped
+  postgres:
+    restart: unless-stopped
+    ports: !reset [] # don't expose the database on the server's public interface

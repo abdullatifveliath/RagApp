@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Minimal styles for the Markdown Claude returns. */
+.prose-answer p { margin: 0.5rem 0; }
+.prose-answer ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-answer ol { list-style: decimal; padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-answer code { background: rgb(0 0 0 / 0.06); padding: 0 0.25rem; border-radius: 0.25rem; }
+.prose-answer pre { background: rgb(0 0 0 / 0.06); padding: 0.75rem; border-radius: 0.5rem; overflow-x: auto; }
+.prose-answer h1, .prose-answer h2, .prose-answer h3 { font-weight: 600; margin: 0.75rem 0 0.25rem; }

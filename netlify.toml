@@ -1,0 +1,12 @@
+# Netlify reads this file automatically. It builds the frontend as static files.
+# The backend's address is NOT here: set NEXT_PUBLIC_API_URL in the Netlify site settings
+# (Site configuration > Environment variables), because it differs per deployment.
+
+[build]
+  base = "frontend"        # the Next.js app lives in this folder
+  command = "npm run build"
+  publish = "out"          # where the static export is written (inside base)
+
+[build.environment]
+  STATIC_EXPORT = "true"   # see frontend/next.config.ts
+  NODE_VERSION = "22"
